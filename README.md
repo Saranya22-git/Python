@@ -306,6 +306,9 @@ Hey everybody!!!
     - [**```reduce()```**](#reduce)
   - [**Professional Concepts**](#professional-concepts)
     - [**First-Class Functions**](#first-class-functions)
+      - [**Assign a function to a Variable**](#assign-a-function-to-a-variable)
+      - [**Pass a function as an Argument**](#pass-a-function-as-an-argument)
+      - [**Return a function from another function**](#return-a-function-from-another-function)
     - [**Higher-Order Functions**](#higher-order-functions)
     - [**Function Annotations**](#function-annotations)
     - [**Docstrings**](#docstrings-1)
@@ -23589,7 +23592,7 @@ print(c)                    # 10
 
 *In Python, functions are first-class objects, which means we can treat functions like other objects.*
 
-*We can*
+**The four capabilities**
 - *Assign a function to a variable*
 - *Pass a function as an argument to another function*
 - *Return a function from another function*
@@ -23654,7 +23657,9 @@ x = greet
 
 **Simple Example**
 
-**Assigning a function to a Variable**
+#### **Assign a function to a Variable** 
+
+*We can store a function reference in another variable.*
 
 ```python
 def greet():
@@ -23673,7 +23678,29 @@ Hello, Welcome!
 
 ---
 
-**Passing a Function as an Argument**
+#### **Pass a function as an Argument**
+
+*First look at a normal example*
+
+```python 
+def add(a, b):
+  return a + b
+
+def calculate(x):
+  return x
+
+result = calculate(10)
+
+print(result)
+```
+
+**Output:**
+
+```txt
+10
+```
+
+*Here we pass the value 10 to another function. But what if we pass a function instead of a value?*
 
 ```python
 def square(n):
@@ -23695,6 +23722,19 @@ print(result)                   # 25
 - *```calculate()``` returns ```25```*
 
 ---
+
+#### **Return a function from another function**
+
+*We already know that a function can return a number*
+
+```python
+def get_number():
+  return 10
+
+x = get_number()
+
+print(x)
+```
 
 ### **Higher-Order Functions**
 
