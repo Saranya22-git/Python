@@ -310,7 +310,6 @@ Hey everybody!!!
       - [**Pass a function as an Argument**](#pass-a-function-as-an-argument)
       - [**Return a function from another function**](#return-a-function-from-another-function)
       - [**Store functions in lists and dictionaries**](#store-functions-in-lists-and-dictionaries)
-    - [**Higher-Order Functions**](#higher-order-functions)
     - [**Function Annotations**](#function-annotations)
     - [**Docstrings**](#docstrings-1)
 - [**Comprehensions**](#comprehensions)
@@ -23776,6 +23775,20 @@ my_functions = [greet, bye]
 my_functions[0]()                 # Hello!
 my_functions[1]()                 # Goodbye!
 ```
+
+**Dictionary**
+
+```python
+def add(a, b):
+  return a + b
+
+def subtract(a, b):
+  return a - b
+
+operations = {"addition" : add, "subtraction" : subtract}
+
+print(operations["addition"](10, 20))
+print(operations["subtraction"](20, 10))
 
 
 
