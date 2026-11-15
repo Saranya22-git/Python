@@ -309,6 +309,7 @@ Hey everybody!!!
       - [**Assign a function to a Variable**](#assign-a-function-to-a-variable)
       - [**Pass a function as an Argument**](#pass-a-function-as-an-argument)
       - [**Return a function from another function**](#return-a-function-from-another-function)
+      - [**Store functions in lists and dictionaries**](#store-functions-in-lists-and-dictionaries)
     - [**Higher-Order Functions**](#higher-order-functions)
     - [**Function Annotations**](#function-annotations)
     - [**Docstrings**](#docstrings-1)
@@ -23735,6 +23736,52 @@ x = get_number()
 
 print(x)
 ```
+
+*Now instead of returning a number, what if a function returns another function?*
+
+```python
+def create_greeting():
+
+  def greet():
+    print("Welcome!")
+
+  return greet
+
+my_greeting = create_greeting()
+
+my_greeting()
+```
+
+**Output:**
+
+```txt
+Welcome!
+```
+
+---
+
+#### **Store functions in lists and dictionaries**
+
+**List**
+
+```python
+def greet():
+  print("Hello!")
+
+def bye():
+  print("Goodbye!")
+
+my_functions = [greet, bye]
+
+my_functions[0]()                 # Hello!
+my_functions[1]()                 # Goodbye!
+```
+
+
+
+
+
+---
 
 ### **Higher-Order Functions**
 
