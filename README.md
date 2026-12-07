@@ -20216,7 +20216,7 @@ Passed all subjects
 
 # **Functions**
 
-*A function is a reusable block of code designed to perform a specific task. It can accept inputs, process them and optionally return a result.*
+*A function is a reusable block of code designed to perform a specific task whenever we call it. It can accept inputs, process them and optionally return a result.*
 
 *A function helps organize code into reusable, modular blocks, reducing repetition and improving readability and maintainability.*
 
