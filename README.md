@@ -1386,7 +1386,7 @@ print("Hello")
 4. **Huge Community:** *Millions of developers use Python.*
 5. **Massive Library Support:** *Python has thousands of ready-made libraries.*
 
-  **Example:** *NumPy, Pandas, Matplotlib, TensorFlow, Flask, Django, Requests. Instead of building everything from scartch you can use these libraries.*
+   **Example:** *NumPy, Pandas, Matplotlib, TensorFlow, Flask, Django, Requests. Instead of building everything from scartch you can use these libraries.*
 
 6. **Cross Platform:** *The same python code run on Windows, Linux, macOS. Usually without modification.*
 7. **Open Source:** *Python is free. Anyone can download and use it. No license fee.*
