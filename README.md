@@ -309,7 +309,8 @@ Hey everybody!!!
       - [**The Four Features**](#the-four-features)
         - [**Feature 1: Assigning a Function to a Variable**](#feature-1-assigning-a-function-to-a-variable)
         - [**Feature 2: Passing a Function as an Argument**](#feature-2-passing-a-function-as-an-argument)
-        - [\*\*Feature 3: \*\*](#feature-3-)
+        - [**Feature 3: Returning a Function from Another Function**](#feature-3-returning-a-function-from-another-function)
+        - [**Feature 4: Storing Functions in a List**](#feature-4-storing-functions-in-a-list)
 
 
 ---
@@ -23667,7 +23668,115 @@ x()                         # Hello!
 
 ##### **Feature 2: Passing a Function as an Argument**
 
-##### **Feature 3: **
+```python
+def add(a, b):
+  return a + b
+
+result = add(10, 20)
+
+print(result)                 # 30
+```
+
+*Here we pass two numbers as arguments. But Python also allows us to pass a function as an argument*
+
+```python
+def greet():
+  print("Hello!")
+
+def execute(func):
+  func()
+
+execute(greet)                  # Hello!
+```
+
+- *```greet()``` is a function*
+- *```execute()``` is another function*
+- *We pass ```greet``` to ```execute()```*
+- *The parameter ```func``` receives the function*
+- *```func()``` executes the received function*
+
+---
+
+##### **Feature 3: Returning a Function from Another Function**
+
+```python
+def add():
+  return 10
+
+result = add()
+
+print(result)                   # 10
+```
+
+*But Python can also return an entire function*
+
+```python
+def outer():
+
+  def inner():
+    print("Hello from inner function")
+
+  return inner
+
+result = outer()
+
+result()                # Hello from inner function
+```
+
+- *```outer()``` is called*
+- *Python creates the inner function*
+- *```return inner``` returns the function object*
+- *```result``` receives that function*
+- *```result()``` executes the inner function*
+
+---
+
+##### **Feature 4: Storing Functions in a List**
+
+*Just as we store numbers and strings in lists, we can store functions*
+
+```python
+def add():
+  return 10
+
+def multiply():
+  return 20
+
+operations = [add, multiply]
+
+print(operations[0]())              # 10
+print(operations[1]())              # 20
+```
+
+- *```operations``` stores two function objects*
+- *```operations[0]``` accesses the first function*
+- *```operations[0]()``` calls that function*
+- *```operations[1]()``` calls the second function*
+
+---
+
+**How First-Class Functions work internally?**
+
+*When Python creates a function, it creates a function object in memory. The function's name refers to that object.*
+
+```python
+def greet():
+  print("Hello!")
+
+x = greet
+```
+
+*Both names refer to the same function object*
+
+```python
+print(greet is x)               # True
+```
+
+*Here ```is``` check whether both names refer to the same object*
+
+---
+
+
 
 
 
