@@ -306,13 +306,10 @@ Hey everybody!!!
     - [**```reduce()```**](#reduce)
   - [**Professional Concepts**](#professional-concepts)
     - [**First-Class Functions**](#first-class-functions)
-      - [**Assign a function to a Variable**](#assign-a-function-to-a-variable)
-      - [**Pass a function as an Argument**](#pass-a-function-as-an-argument)
-      - [**Return a function from another function**](#return-a-function-from-another-function)
-      - [**Store functions in lists and dictionaries**](#store-functions-in-lists-and-dictionaries)
-    - [**Function Annotations**](#function-annotations)
-    - [**Docstrings**](#docstrings-1)
-- [**Comprehensions**](#comprehensions)
+      - [**The Four Features**](#the-four-features)
+        - [**Feature 1: Assigning a Function to a Variable**](#feature-1-assigning-a-function-to-a-variable)
+        - [**Feature 2: Passing a Function as an Argument**](#feature-2-passing-a-function-as-an-argument)
+        - [\*\*Feature 3: \*\*](#feature-3-)
 
 
 ---
@@ -23590,405 +23587,87 @@ print(c)                    # 10
 
 ### **First-Class Functions**
 
-*In Python, functions are first-class objects, which means we can treat functions like other objects.*
+*Imagine you have a mobile phone*
 
-**The four capabilities**
-- *Assign a function to a variable*
-- *Pass a function as an argument to another function*
-- *Return a function from another function*
-- *Store functions in data structures like lists and dictionaries*
+*You can:*
+- *Save a contact*
+- *Give that contact to someone*
+- *Store multiple contacts in a list*
+- *Retrieve a contact whenever you need it*
+
+*Now imagine Python functions*
+
+*Python allows us to do something similar with functions:*
+- *Store a function in a variable*
+- *Pass a function to another function*
+- *Return a function*
+- *Store functions in a list*
+
+*This is called First-Class Functions*
+
+*In Python, we can store different types of values in variables*
+
+```python
+number = 100
+name= "Python"
+price = 99.5
+```
+
+*Here*
+- *```number``` stores an integer*
+- *```name``` stores a string*
+- *```price``` stores a float*
+
+*Python allows us to treat functions like other objects. This ability is called First-Class Functions.*
+
+*First-Class Functions are functions that can be treated like ordinary objects in Python.*
+
+*This means function can be:*
+1. *Assigned to variables*
+2. *Passed as arguments to other functions*
+3. *Returned from other functions*
+4. *Stored in data structures such as lists and dictionaries*
+
+*Python supports first-class functions, which means functions are treated as objects. They can be assigned to variables, passed as arguments, returned from other functions, and stored in data structures.*
 
 ---
 
-**Why do we need First-Class Functions?**
+#### **The Four Features**
 
-*They help us:*
-- *Reuse functions flexibly*
-- *Pass behaviour as an argument*
-- *Build reusable and dynamic programs*
-- *Create advanced concepts such as decorators and higher-order functions*
-
----
-
-**Syntax**
-
-*There is no special syntax. We simply use a function names as an object.*
+##### **Feature 1: Assigning a Function to a Variable**
 
 ```python
 def greet():
-  print("Hello")
+  print("Hello!")
 
-x = greet()
-x()
+greet()                     # Hello!
 ```
-
-**Output:**
-
-```txt
-Hello
-```
-
-| Expression | Meaning |
-| ---------- | ------- |
-| ```greet``` | Refers to the function object |
-| ```greet()``` | Calls the function |
-| ```x = greet``` | Assigns the function to ```x``` |
-| ```x()``` | Calls the function through ```x``` |
-
----
-
-**How does it work internally?**
 
 ```python
 def greet():
   print("Hello!")
 
 x = greet
+
+x()                         # Hello!
 ```
 
-**Step-by-step:**
-- *Python executes ```def greet()```*
-- *A function object is created in memory*
-- *The name ```greet``` refers to that function object*
-- *```x = greet``` makes ```x``` refer to the same function object*
-- *Both names refer to the same function*
+| Code | Explanation |
+| ---- | ----------- |
+| ```def greet():``` | Creates a function named greet |
+| ```print("Hello!")``` | Function's task |
+| ```x = greet``` | Assigns the function to variable x |
+| ```x()``` | Calls the function using x |
+
+- *```greet``` - Refers to the function object*
+- *```greet()``` - Calls or executes the function*
+- *````x = greet``` - Assigns the function to another variable. It does not execute it*
 
 ---
 
-**Simple Example**
+##### **Feature 2: Passing a Function as an Argument**
 
-#### **Assign a function to a Variable** 
-
-*We can store a function reference in another variable.*
-
-```python
-def greet():
-  print("Hello, Welcome!")
-
-message = greet
-
-message()
-```
-
-**Output:**
-
-```txt
-Hello, Welcome!
-```
-
----
-
-#### **Pass a function as an Argument**
-
-*First look at a normal example*
-
-```python 
-def add(a, b):
-  return a + b
-
-def calculate(x):
-  return x
-
-result = calculate(10)
-
-print(result)
-```
-
-**Output:**
-
-```txt
-10
-```
-
-*Here we pass the value 10 to another function. But what if we pass a function instead of a value?*
-
-```python
-def square(n):
-  return n * n
-
-def calculate(func, value):
-  return func(value)
-
-result = calculate(square, 5)
-
-print(result)                   # 25
-```
-
-**Step-by-step:**
-- *```square``` is passed as an argument to ```calculate```*
-- *```func``` receives the function object ```square```*
-- *```func(value)``` calls ```square(5)```*
-- *```square(5)``` returns ```25```*
-- *```calculate()``` returns ```25```*
-
----
-
-#### **Return a function from another function**
-
-*We already know that a function can return a number*
-
-```python
-def get_number():
-  return 10
-
-x = get_number()
-
-print(x)
-```
-
-*Now instead of returning a number, what if a function returns another function?*
-
-```python
-def create_greeting():
-
-  def greet():
-    print("Welcome!")
-
-  return greet
-
-my_greeting = create_greeting()
-
-my_greeting()
-```
-
-**Output:**
-
-```txt
-Welcome!
-```
-
----
-
-#### **Store functions in lists and dictionaries**
-
-**List**
-
-```python
-def greet():
-  print("Hello!")
-
-def bye():
-  print("Goodbye!")
-
-my_functions = [greet, bye]
-
-my_functions[0]()                 # Hello!
-my_functions[1]()                 # Goodbye!
-```
-
-**Dictionary**
-
-```python
-def add(a, b):
-  return a + b
-
-def subtract(a, b):
-  return a - b
-
-operations = {"addition" : add, "subtraction" : subtract}
-
-print(operations["addition"](10, 20))
-print(operations["subtraction"](20, 10))
-
-
-
-
-
----
-
-### **Higher-Order Functions**
-
-*A Higher-Order Function (HOF) is a function that does at least one of these things:*
-- *Accepts another function as an argument*
-- *Returns another function as its result*
-
-*Python supports higher-order functions because functions are first-class objects.*
-
----
-
-**Syntax**
-
-**Accepting a function as an argument**
-
-```python
-def higher_order_function(func):
-  func()
-```
-
-**Returning a function**
-
-```python
-def outer():
-  def inner():
-    print("Hello")
-  
-  return inner
-```
-
-### **Function Annotations**
-
-### **Docstrings**
-
----
-
-# **Comprehensions**
-
-*Comprehensions are a concise way of creating new collections from existing iterables using a single expression.*
-
-*Python supports:*
-- *List Comprehension*
-- *Set Comprehension*
-- *Dictionary Comprehension*
-
----
-
-**Why do we need Comprehension?**
-
-*Suppose we want to create a list of squares from 1 to 5*
-
-**Without Comprehension:**
-
-```python
-squares = []
-
-for i in range(1, 6):
-  squares.append(i * i)
-
-print(squares)                    # [1, 4, 9, 16, 25]
-```
-
-**With Comprehension:**
-
-```python
-squares = [i * i for i in range(1, 6)]
-
-print(squares)                   # [1, 4, 9, 16, 25]
-```
-
----
-
-**Syntax:**
-
-*General structure*
-
-```python
-[expression for item in iterable if condition]
-```
-
-| Part | Meaning |
-| ---- | ------- |
-| ```expression``` | What to store |
-| ```for item``` | Iterates through elements |
-| ```in iterable``` | Source collection |
-| ```if condition``` | Optional filtering condition |
-
-*The condition is optional*
-
----
-
-**How does it work internally?**
-
-```python
-numbers = [1, 2, 3, 4]
-
-result = [x * 2 for x in numbers]
-
-print(result)                     # [2, 4, 6, 8]
-```
-
-**Step-by-step:**
-- *Python takes the first element ```1```*
-- *Calculates ```1 * 2 = 2```*
-- *Stores ```2``` in the new list*
-- *Takes the next element ```2```*
-- *Calculates ```2 * 2 = 4```*
-- *Repeats until all elements are processed*
-
----
-
-**Simple Example**
-
-**Creating a list**
-
-```python
-numbers = [1, 2, 3, 4, 5]
-
-result = [x for x in numbers]
-
-print(result)                 # [1, 2, 3, 4, 5]
-```
-
----
-
-**Filtering Values**
-
-```python
-numbers = [1, 2, 3, 4, 5, 6]
-
-even_numbers = [x for x in numbers if x % 2 == 0]
-
-print(even_numbers)           # [2, 4, 6]
-```
-
----
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-  
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+##### **Feature 3: **
 
 
 
