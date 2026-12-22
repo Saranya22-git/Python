@@ -23875,6 +23875,109 @@ Hello
 None
 ```
 
+---
+
+```python
+def outer(func):
+  def inner():
+    print("Before function execution")
+    func()
+    print("After function execution")
+
+  return inner
+
+def greet():
+  print("Hello!")
+
+result = outer(greet)
+result()
+```
+
+```python
+def first():
+    print("First")
+
+def second(func):
+    def third():
+        func()
+        print("Third")
+
+    return third
+
+result = second(first)
+result()
+```
+
+---
+
+**Reusing the same function with different operations**
+
+```python
+def add(a, b):
+  return a + b
+
+def multiply(a, b):
+  return a * b
+
+def calculate(func, x, y):
+  return func(x,y)
+
+print(calculate(add, 10, 5))                # 15
+print(calculate(multiply, 10, 5))           # 50
+```
+
+- *```calculate()``` receives a function through ```func```*
+- *First we pass ```add``` so ```func``` refers to ```add```*
+- *```func(10,5)``` executes ```add(10,5)```*
+- *Next we pass ```multiply``` so ```func``` refers to ```multiply```*
+- *```func(10,5)``` executes ```multiply(10,5)```*
+
+---
+
+**Using Python's built-in ```map()``` function**
+
+*Python provides a built-in Higher-Order Function called ```map()```*
+
+*```map()``` applies a given function to every item in an iterable*
+
+*A iterable is an object whose items can be accessed one by one such as list or tuple*
+
+**Example:**
+
+```python
+def square(n):
+  return n * n
+
+numbers = [1,2,3,4]
+
+result = map(square, numbers)
+
+print(list(result))             # [1,4,9,16]
+```
+
+---
+
+**Using Python's built-in ```filter()``` function**
+
+*```filter()``` selects items from an iterable based on a condition*
+
+**Example:**
+
+```python
+def is_even(n):
+  return n%2 == 0
+
+numbers = [1,2,3,4,5,6]
+
+result = filter(is_even, numbers)
+
+print(list(result))           # [2,4,6]
+```
+
+---
+
+
+
 
 
 
