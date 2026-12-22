@@ -311,6 +311,8 @@ Hey everybody!!!
         - [**Feature 2: Passing a Function as an Argument**](#feature-2-passing-a-function-as-an-argument)
         - [**Feature 3: Returning a Function from Another Function**](#feature-3-returning-a-function-from-another-function)
         - [**Feature 4: Storing Functions in a List**](#feature-4-storing-functions-in-a-list)
+    - [**Higher-Order Functions**](#higher-order-functions)
+      - [**Returning a Function from Another Function**](#returning-a-function-from-another-function)
 
 
 ---
@@ -23775,6 +23777,108 @@ print(greet is x)               # True
 *Here ```is``` check whether both names refer to the same object*
 
 ---
+
+### **Higher-Order Functions**
+
+*Imagine you have two functions:*
+- *```greet()``` - displays a greeting*
+- *```execute()``` - receives another function and runs it*
+
+*Here ```execute()``` is a Higher-Order Function because it works with another function.*
+
+*A Higher-Order Function is a function that takes another function as an argument or returns another function as its result.*
+
+**Example:**
+
+```python
+def greet():
+  print("Hello!")
+
+def execute(func):
+  func()
+
+execute(greet)                # Hello!
+```
+
+- *Python creates the ```greet``` function*
+- *Python creates the ```execute``` function*
+- *```execute(greet)``` calls ```execute``` and passes the ```greet``` function to it*
+- *The parameter ```func``` now refers to ```greet```*
+- *```func()``` executes ```greet```*
+- *```Hello!``` is displayed*
+
+#### **Returning a Function from Another Function**
+
+```python
+def outer():
+  def inner():
+    print("Hello from inner function")
+
+  return inner
+
+result = outer()
+result()                # Hello from inner function
+```
+
+- *We define a function named ```outer```. This is the outer function*
+- *We define another function inside ```outer```*
+- *A function defined inside another function is called a nested function*
+- *```inner()``` displays a message when executed*
+- *We return the ```inner``` function. This means we return the function itself without executing it*
+- *We call ```outer()```*
+- *Python executes the outer function*
+- *The ```inner``` function is created*
+- *```outer()``` returns the ```inner``` function*
+- *The variable ```result``` now refers to that function*
+- *We execute the function stored in ```result```*
+- *Therefore, ```Hello from inner function``` is displayed*
+
+---
+
+**Difference ```return inner``` vs ```return inner()```**
+
+| Statement | Meaning |
+| --------- | ------- |
+| ```return inner``` | Returns the function itself |
+| ```return inner()``` | Returns the function and returns its itself |
+
+**Returning the function**
+
+```python
+def outer():
+  def inner():
+    print("Hello")
+  
+  return inner
+
+x = outer()
+x()                       # Hello
+```
+
+**Returning the function's result**
+
+```python
+def outer():
+  def inner():
+    print("Hello")
+
+  return inner()
+
+x = outer()
+print(x)
+```
+
+**Output:**
+
+```txt
+Hello
+None
+```
+
+
+
+
+
 
 
 
