@@ -318,6 +318,7 @@ Hey everybody!!!
       - [**Types of Docstrings**](#types-of-docstrings)
         - [**Single-line docstring**](#single-line-docstring)
         - [**Multi-line docstring**](#multi-line-docstring)
+      - [**Comments vs Docstrings**](#comments-vs-docstrings)
 
 
 ---
@@ -24257,6 +24258,48 @@ Returns:
 ```
 
 *This displays the documentation text*
+
+---
+
+#### **Comments vs Docstrings**
+
+**Comment**
+
+- *A comment is a line of text written to explain code. Python ignores comments during execution.*
+- *Comments start with ```#```*
+
+**Example:**
+
+```python
+# This function adds two numbers
+def add(a,b):
+  return a + b
+```
+
+---
+
+**Docstring**
+
+*A docstring documents a module, class or function. It is written as the first statement inside it.*
+
+**Example:**
+
+```python
+def add(a,b):
+  """Add two numbers and return the result"""
+  return a + b
+```
+
+---
+
+**Difference between comments and docstrings**
+
+|Comments|	Docstrings|
+|--------|------------|
+|Start with ```#```|	Usually written with triple quotes|
+|Explain code|	Document modules, classes and functions|
+|Not stored as function documentation|	Accessible through __doc__|
+|Not intended as an API documentation interface|	Can be used by documentation tools|
 
 ---
 
