@@ -315,6 +315,9 @@ Hey everybody!!!
       - [**Returning a Function from Another Function**](#returning-a-function-from-another-function)
     - [**Function Annotations**](#function-annotations)
     - [**Docstrings**](#docstrings-1)
+      - [**Types of Docstrings**](#types-of-docstrings)
+        - [**Single-line docstring**](#single-line-docstring)
+        - [**Multi-line docstring**](#multi-line-docstring)
 
 
 ---
@@ -24096,6 +24099,166 @@ print(get_numbers())              # [10, 20, 30, 40, 50]
 
 ### **Docstrings**
 
+*A Doctsring(Documentation String) is a string written as the first statement inside a module, class, or function to describe its purpose and usage.*
+
+**Without a docstring:**
+
+```python
+def add(a,b):
+  return a + b
+```
+
+*We can understand the code, but there is no written explanation of its purpose.*
+
+**With a docstring:**
+
+```python
+def add(a,b):
+  """Return the sume of two numbers"""
+  return a + b
+```
+
+*The line ```"""Return the sume of two numbers"""``` is the docstring. It explains what the function does.*
+
+---
+
+**Syntax:**
+
+*A docstring is generally written using triple quotes*
+
+```python
+def function_name():
+  """Description of the function."""
+  # Function code
+```
+
+*Python supports both:*
+- *Triple double quotes ```"""...."""```*
+- *Triple single quotes ```'''...'''```*
+
+*Triple double quotes are commonly used in Python documentation.*
+
+---
+
+**How does a docstring work?**
+
+*Consider this example*
+
+```python
+def greet():
+  """Display a greeting message"""
+  print("Hello!")
+```
+
+- *```def greet():``` define the function*
+- *```"""Display a greeting message"""``` describes the function*
+- *```print("Hello!")``` performs the actual task*
+
+*A docstring does not execute the function or perform its task. It documents the function.*
+
+---
+
+**Accessing a docstring using ```__doc__```**
+
+*Python provides a special attribute called ```__doc__``` to access a function's docstring*
+
+```python
+def greet():
+  """Display a greeting message"""
+  print("Hello!")
+
+print(greet.__doc__)              # Display a greeting message
+```
+
+- *```greet.__doc__``` accesses the documentation*
+- *It does not execute ```greet()```*
+- *To execute the function use ```greet()```*
+
+---
+
+#### **Types of Docstrings**
+
+##### **Single-line docstring**
+
+*A single-line docstring describes a function in one short sentence.*
+
+```python
+def greet():
+  """Display a greeting message"""
+  print("Hello!")
+```
+
+- *The docstring is written on one line*
+- *It describes the purpose of ```greet()```*
+- *The function displays ```Hello!``` when called*
+
+---
+
+##### **Multi-line docstring**
+
+*A multi-line docstring provides a detailed explanation of a function.*
+
+*It can describe*
+- *What the function does*
+- *Parameters it accepts*
+- *What it returns*
+
+```python
+def add(a,b):
+  """
+  Add two numbers,
+
+  Parameters:
+     a: First number
+     b: Second number
+
+  Returns:
+     Sum of the two numbers
+  """
+  return a + b
+
+print(add(10,20))                 # 30
+```
+
+---
+
+**Accessing a multi-line docstring**
+
+*We can use ```__doc__``` to access the complete documentation*
+
+```python
+def add(a,b):
+  """
+  Add two numbers,
+
+  Parameters:
+     a: First number
+     b: Second number
+
+  Returns:
+     Sum of the two numbers
+  """
+  return a + b
+
+print(add.__doc__)                
+```
+
+**Output:**
+
+```txt
+Add two numbers,
+
+Parameters:
+   a: First number
+   b: Second number
+
+Returns:
+   Sum of the two numbers
+```
+
+*This displays the documentation text*
+
+---
 
 
 
