@@ -319,6 +319,7 @@ Hey everybody!!!
         - [**Single-line docstring**](#single-line-docstring)
         - [**Multi-line docstring**](#multi-line-docstring)
       - [**Comments vs Docstrings**](#comments-vs-docstrings)
+- [**Comprehensions**](#comprehensions)
 
 
 ---
@@ -24302,6 +24303,10 @@ def add(a,b):
 |Not intended as an API documentation interface|	Can be used by documentation tools|
 
 ---
+
+# **Comprehensions**
+
+
 
 
 
