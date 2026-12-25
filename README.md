@@ -320,6 +320,8 @@ Hey everybody!!!
         - [**Multi-line docstring**](#multi-line-docstring)
       - [**Comments vs Docstrings**](#comments-vs-docstrings)
 - [**Comprehensions**](#comprehensions)
+  - [**Types of Comprehensions**](#types-of-comprehensions)
+    - [**List Comprehension**](#list-comprehension-1)
 
 
 ---
@@ -24305,6 +24307,51 @@ def add(a,b):
 ---
 
 # **Comprehensions**
+
+*A Comprehension in Python is a concise way to create new collections from existing iterables using a single expression.*
+
+*Imagine you have a list of numbers ```numbers = [1,2,3,4,5]```*
+
+*You want to create a new list containing the squares of those numbers*
+
+*Normally you use a ```for``` loop*
+
+```python
+numbers = [1,2,3,4,5]
+squares = []
+
+for n in numbers:
+    squares.append(n * n)
+
+print(squares)                # [1,4,9,16,25]
+```
+
+*Python provides a shorter way to perform the same task using a comprehension*
+
+```python
+numbers = [1,2,3,4,5]
+
+square = [n * n for n in numbers]
+
+print(squares)              # [1, 4, 9, 16, 25]
+```
+
+*This shorter way of creating a collection is called a Comprehension*
+
+---
+
+## **Types of Comprehensions**
+
+*Python has four comprehension patterns*
+
+1. *List Comprehension*
+2. *Set Comprehension*
+3. *Dictionary Comprehension*
+4. *Nested Comprehension*
+
+---
+
+### **List Comprehension**
 
 
 
