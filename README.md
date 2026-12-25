@@ -313,6 +313,8 @@ Hey everybody!!!
         - [**Feature 4: Storing Functions in a List**](#feature-4-storing-functions-in-a-list)
     - [**Higher-Order Functions**](#higher-order-functions)
       - [**Returning a Function from Another Function**](#returning-a-function-from-another-function)
+    - [**Function Annotations**](#function-annotations)
+    - [**Docstrings**](#docstrings-1)
 
 
 ---
@@ -23975,6 +23977,93 @@ print(list(result))           # [2,4,6]
 ```
 
 ---
+
+### **Function Annotations**
+
+*Function annotations are a way to attach metadata to function parameters and return values to indicate the expected data types.*
+
+```python
+def add(a,b):
+  return a + b
+```
+
+*When someone reads this code, they may not know what types of values ```a``` and ```b``` are expected to receive*
+
+*We can use function annotations*
+
+```python
+def add(a: int, b: int) -> int:
+  return a + b
+```
+
+|Syntax|	Meaning|
+|------|---------|
+|a: int|	Expected type of parameter a is an integer.|
+|b: int|	Expected type of parameter b is an integer.|
+|-> int|	Expected return type is an integer.|
+
+*Function annotations are hints. Python does not automatically enforce these types during normal function execution.*
+
+```python
+def add(a:int, b: int) -> int:
+  return a + b
+
+print(add("Hello", "World"))              # HelloWorld
+```
+
+*Python doesn't automatically enforce these annotations. The ```+``` operator can join two strings. Function annotations provide information to developers and tools. They do not perform automatic runtime type checking.*
+
+---
+
+**Understand every symbol**
+
+```python
+def add(a: int, b:int) -> int:
+  return a + b
+```
+
+- *```def``` - defines a function*
+- *```add``` - function name*
+- *```a``` and ```b``` - parameters*
+- *```: int``` annotation for each parameter*
+- *```-> int``` - return annotation*
+- *```return a + b``` - returns the sum*
+
+---
+
+**Example:**
+
+```python
+def greet(name:str) -> str:
+  return "Hello " + name
+
+result = greet("Saranya")
+
+print(result)                     # Hello Saranya
+```
+
+---
+
+**Where can we see function annotations?**
+
+*Python stores annotations in a special function attribute called ```__annotations__```*
+
+```python
+def add(a: int, b: int) -> int:
+  return a + b
+
+print(add.__annotations__)      # {'a': <class 'int'>, 'b': <class 'int'>, 'return': <class 'int'>}
+```
+
+- *```'a': <class 'int'>``` annotation of parameter ```a```*
+- *```'b': <class 'int'>``` annotation of parameter ```b```*
+- *```'return':int``` return annotation*
+
+*Python stores the return annotation under the key ```'return'```*
+
+---
+
+### **Docstrings**
 
 
 
