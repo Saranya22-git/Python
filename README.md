@@ -24063,6 +24063,37 @@ print(add.__annotations__)      # {'a': <class 'int'>, 'b': <class 'int'>, 'retu
 
 ---
 
+**Annotations can be used with different data types**
+
+**Example-1:** *Float*
+
+```python
+def calculate(price:float) -> float:
+  return price * 2
+
+print(calculate(10.5))                      # 21.0
+```
+
+**Example-2:** *Boolean*
+
+```python
+def is_adult(age: int) -> bool:
+  return age >= 18
+
+print(is_adult(22))               # True
+```
+
+**Example-3:** *List*
+
+```python
+def get_numbers() -> list:
+  return [10,20,30,40,50]
+
+print(get_numbers())              # [10, 20, 30, 40, 50]
+```
+
+---
+
 ### **Docstrings**
 
 
