@@ -322,6 +322,7 @@ Hey everybody!!!
 - [**Comprehensions**](#comprehensions)
   - [**Types of Comprehensions**](#types-of-comprehensions)
     - [**List Comprehension**](#list-comprehension-1)
+      - [**List Comprehension with Conditions(```if```)**](#list-comprehension-with-conditionsif)
 
 
 ---
@@ -24422,6 +24423,63 @@ print(result)               # [2, 4, 6, 8]
 |4|	4|	4 × 2|	8|
 
 ---
+
+#### **List Comprehension with Conditions(```if```)**
+
+*Suppose you have a list and you want to create a new list containing only even numbers*
+
+*Using a normal ```for``` loop*
+
+```python
+numbers = [1,2,3,4,5,6]
+even_numbers = []
+
+for n in numbers:
+  if n % 2 == 0:
+    even_numbers.append(n)
+
+print(even_numbers)             # [2,4,6]
+```
+
+*Now let's do the same thing using List Comprehension*
+
+---
+
+**Syntax with ```if```**
+
+```python
+new_list = [expression for item in iterable if condition]
+```
+
+---
+
+**Example:**
+
+**Even numbers**
+
+```python
+numbers = [1,2,3,4,5,6,7,8,9,10]
+
+even_numbers = [n for n in numbers if n % 2 == 0]
+
+print(even_numbers)           # [2, 4, 6, 8, 10]
+```
+
+---
+
+**Positive numbers**
+
+```python
+numbers = [-5,10,-2,8,0,15]
+
+positive_numbers = [n for n in numbers if n > 0]
+
+print(positive_numbers)         # [10,8,15]
+```
+
+
+
+
 
 
 
