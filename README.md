@@ -24349,93 +24349,77 @@ print(squares)              # [1, 4, 9, 16, 25]
 3. *Dictionary Comprehension*
 4. *Nested Comprehension*
 
+|Term|	Meaning|
+|----|---------|
+|Iterable|	An object whose elements can be accessed one by one, such as a list, tuple or string.|
+|Expression|	A piece of code that produces a value.|
+|Collection|	A data structure that stores multiple values, such as a list, set or dictionary.|
+
 ---
 
 ### **List Comprehension**
 
+*List Comprehension is a concise way to create a new list from an existing iterable using a single expression.*
 
+*Suppose we have we want to create a new list containing the squares*
 
+```python
+numbers = [1,2,3,4,5,6]
 
+squares = []
 
+for n in numbers:
+  squares.append(n*n)
 
+print(squares)              # [1,4,9,16,25,36]
+```
 
+*Same program using List Comprehension*
 
+```python
+numbers = [1,2,3,4,5,6]
 
+squares = [n*n for n in numbers]
 
+print(numbers)                # [1,4,9,16,25,36]
+```
 
+*Both programs produce the same result.*
 
+---
 
+**Syntax:**
 
+```python
+new_list = [expression for item in iterable]
+```
 
+|Part|	Meaning|
+|----|---------|
+|```new_list```|	New list being created|
+|```expression```|	Operation performed on each item|
+|```item```|	Variable representing each element|
+|```for```|	Iterates through the elements|
+|```iterable```|	Existing collection, such as a list|
 
+---
 
+**How does it work internally?**
 
+```python
+numbers = [1,2,3,4]
 
+result = [n*2 for n in numbers]
 
+print(result)               # [2, 4, 6, 8]
+```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+|Iteration|	n|	Expression ```n * 2```|	Result|
+|---------|--|------------------------|-------|
+|1|	1|	1 × 2|	2|
+|2|	2|	2 × 2|	4|
+|3|	3|	3 × 2|	6|
+|4|	4|	4 × 2|	8|
 
 
 
