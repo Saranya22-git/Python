@@ -323,6 +323,7 @@ Hey everybody!!!
   - [**Types of Comprehensions**](#types-of-comprehensions)
     - [**List Comprehension**](#list-comprehension-1)
       - [**List Comprehension with Conditions(```if```)**](#list-comprehension-with-conditionsif)
+      - [**List Comprehension with ```if-else```**](#list-comprehension-with-if-else)
 
 
 ---
@@ -24476,6 +24477,101 @@ positive_numbers = [n for n in numbers if n > 0]
 
 print(positive_numbers)         # [10,8,15]
 ```
+
+---
+
+#### **List Comprehension with ```if-else```**
+
+*Suppose we have a list of numbers ```numbers = [1,2,3,4,5,6]```*
+
+*Our requirement is*
+- *If a number is even store ```"Even"```*
+- *Otherwise store ```"odd"```*
+
+```python
+numbers = [1,2,3,4,5,6]
+result = []
+
+for n in numbers:
+  if n % 2 == 0:
+    result.append("Even")
+  else:
+    result.append("Odd")
+
+print(result)             # ['Odd', 'Even', 'Odd', 'Even', 'Odd', 'Even']
+```
+
+**List Comprehension approach**
+
+```python
+numbers = [1,2,3,4,5,6]
+
+result = ["Even" if n % 2 == 0 else "Odd" for n in numbers]
+
+print(result)         # ['Odd', 'Even', 'Odd', 'Even', 'Odd', 'Even']
+```
+
+---
+
+**Syntax:**
+
+```python
+new_lsit = [value_if_true if condition else value_if_false for item in iterable]
+```
+
+|Part|	Meaning|
+|----|---------|
+|```value_if_true```	|Value returned when condition is True|
+|```if```|	Checks the condition|
+|```condition```|	The condition to check|
+|```else```|	Handles the False condition|
+|```value_if_false```|	Value returned when condition is False|
+|```for```|	Iterates through the items|
+|```item```|	Current item|
+|```iterable```|	Original collection|
+
+---
+
+**How does it work?**
+
+```python
+numbers = [10,15,20,25]
+
+result = ["Pass" if n >= 18 else "Fail" for n in numbers]
+
+print(result)         # ['Fail', 'Fail', 'Pass', 'Pass']
+```
+
+---
+
+**Difference ```if``` vs ```if-else```**
+
+**Only ```if``` - filtering**
+
+```python
+numbers = [1,2,3,4,5,6]
+
+result = [n for n in numbers if n % 2 == 0]
+
+print(result)             # [2,4,6]
+```
+
+*Only even numbers are included. Odd numbers are removed.*
+
+---
+
+**```if-else``` - choosing a value**
+
+```python
+numbers = [1,2,3,4,5,6]
+
+result = ["Even" if n % 2 == 0 else "Odd" for n in numbers]
+
+print(result)             # ['Odd', 'Even', 'Odd', 'Even', 'Odd', 'Even']
+```
+
+
+
 
 
 
