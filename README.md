@@ -324,6 +324,7 @@ Hey everybody!!!
     - [**List Comprehension**](#list-comprehension-1)
       - [**List Comprehension with Conditions(```if```)**](#list-comprehension-with-conditionsif)
       - [**List Comprehension with ```if-else```**](#list-comprehension-with-if-else)
+      - [**List Comprehension with ```Nested```**](#list-comprehension-with-nested)
 
 
 ---
@@ -24571,6 +24572,40 @@ print(result)             # ['Odd', 'Even', 'Odd', 'Even', 'Odd', 'Even']
 ```
 
 ---
+
+#### **List Comprehension with ```Nested```**
+
+*Nested list comprehension is a list comprehension that contains one or more ```for``` loops inside it. It is commonly used to create or process nested lists.*
+
+*A nested list is simply a list inside another list.*
+
+**Example:**
+
+```python
+matrix = [
+  [1,2,3],
+  [4,5,6],
+  [7,8,9]
+]
+
+print(matrix)       # [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+```
+
+- *The outer list contains three inner lists*
+- *Each inner list contains three numbers*
+
+---
+
+**Normal ```nested for``` loop**
+
+*Suppose we want to extract all numbers from the nested list and store them in a single list.*
+
+```python
+matrix = [
+  [1,2,3],
+  [4,5,6],
+  [7,8,9]
+]
 
 
 
