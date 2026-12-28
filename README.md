@@ -24570,7 +24570,7 @@ result = ["Even" if n % 2 == 0 else "Odd" for n in numbers]
 print(result)             # ['Odd', 'Even', 'Odd', 'Even', 'Odd', 'Even']
 ```
 
-
+---
 
 
 
