@@ -24607,6 +24607,71 @@ matrix = [
   [7,8,9]
 ]
 
+result = []
+
+for row in matrix:
+  for number in row:
+    result.append(number)
+
+print(result)         # [1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+
+- *```for row in matrix:``` takes one inner list at a time*
+- *```for number in row:``` takes one number from that inner list*
+- *```result.append(number)``` adds that number to the result list*
+
+---
+
+**Nested List Comprehension**
+
+*We can write the same logic in one line*
+
+```python
+matrix = [
+  [1,2,3],
+  [4,5,6],
+  [7,8,9]
+]
+
+result = [number for row in matrix for number in row]
+
+print(result)                 # [1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+
+---
+
+**Syntax**
+
+```python
+new_list = [expression for item1 in iterable1 for item2 in iterable2]
+```
+
+---
+
+**Example:**
+
+```python
+numbers = [[10,20],[30,40]]
+
+result = [number for row in numbers for number in row]
+
+print(result)                 # [10,20,30,40]
+```
+
+---
+
+```python
+marks = [[70,80],[60,90]]
+
+updated_marks = [mark + 5 for row in marks for mark in row]
+
+print(updated_marks)                # [75, 85, 65, 95]
+```
+
+
+
+
+
 
 
 
